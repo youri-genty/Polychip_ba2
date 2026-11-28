@@ -210,9 +210,9 @@ module screen_sel (
 
   wire digit_pixel = in_digit && !empty && digit_bits[7 - dig_col];
 
-  assign R = !video_active ? 2'b00 : border ? 2'b10 : play_border ? 2'b11 : digit_pixel ? 2'b00 : grid_line ? 2'b00 : !empty ? rgb[5:4] : 2'b11;
-  assign G = !video_active ? 2'b00 : border ? 2'b10 : play_border ? 2'b00 : digit_pixel ? 2'b00 : grid_line ? 2'b00 : !empty ? rgb[3:2] : 2'b11;
-  assign B = !video_active ? 2'b00 : border ? 2'b10 : play_border ? 2'b00 : digit_pixel ? 2'b00 : grid_line ? 2'b00 : !empty ? rgb[1:0] : 2'b11;
+  assign R = (!video_active || !in_grid) ? 2'b00 : border ? 2'b10 : play_border ? 2'b11 : digit_pixel ? 2'b00 : grid_line ? 2'b00 : !empty ? rgb[5:4] : 2'b11;
+  assign G = (!video_active || !in_grid) ? 2'b00 : border ? 2'b10 : play_border ? 2'b00 : digit_pixel ? 2'b00 : grid_line ? 2'b00 : !empty ? rgb[3:2] : 2'b11;
+  assign B = (!video_active || !in_grid) ? 2'b00 : border ? 2'b10 : play_border ? 2'b00 : digit_pixel ? 2'b00 : grid_line ? 2'b00 : !empty ? rgb[1:0] : 2'b11;
 
 endmodule
 `endif
